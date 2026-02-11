@@ -904,145 +904,216 @@ export default function App() {
           </div>
         </div>
       </header>
-      {/* Comment ça marche ? */}
-      {/* ===================== HOW IT WORKS ===================== */}
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-black text-slate-900">
-            Comment ça marche ?
-          </h2>
-          <p className="mt-3 text-slate-600">
-            Des opportunités réelles, des échanges simples, basés sur la
-            confiance.
-          </p>
+      {/* ===================== HOW IT WORKS / FEATURES ===================== */}
+<section className="mx-auto max-w-6xl px-6 py-16">
+  <div className="text-center max-w-2xl mx-auto">
+    <h2 className="text-2xl md:text-3xl font-black text-slate-900">
+      Découvrez la plateforme
+    </h2>
+    <p className="mt-3 text-slate-600">
+      Des opportunités réelles, des échanges simples, basés sur la confiance.
+    </p>
+  </div>
+
+  <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {[
+      {
+        icon: "🤝",
+        title: "Partenariat",
+        text: "Trouvez un associé pour lancer ou développer votre projet.",
+      },
+      {
+        icon: "💰",
+        title: "Financement",
+        text: "Connectez-vous avec des investisseurs sérieux.",
+      },
+      {
+        icon: "🧑‍💼",
+        title: "Job",
+        text: "Recrutez ou trouvez une opportunité professionnelle.",
+      },
+      {
+        icon: "📌",
+        title: "Conseils",
+        text: "Apprenez des expériences réelles des autres membres.",
+      },
+    ].map((f, i) => (
+      <div
+        key={i}
+        className="group rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-sm
+                   transition duration-500 ease-out hover:-translate-y-1 hover:shadow-lg"
+      >
+        <div
+          className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-2xl
+                     ring-1 ring-indigo-100 transition duration-500 group-hover:scale-110 group-hover:bg-indigo-100"
+        >
+          {f.icon}
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-4">
-          {[
-            {
-              icon: "🔍",
-              title: "Explorez ou publiez",
-              text: "Recherchez un partenariat, un financement, un job ou publiez votre annonce.",
-            },
-            {
-              icon: "💬",
-              title: "Échangez directement",
-              text: "Discutez avec les personnes intéressées et clarifiez les détails.",
-            },
-            {
-              icon: "🤝",
-              title: "Collaborez",
-              text: "Travaillez ensemble sur des projets concrets et des expériences réelles.",
-            },
-            {
-              icon: "⭐",
-              title: "Évaluez",
-              text: "Partagez votre expérience pour renforcer la confiance.",
-            },
-          ].map((step, i) => (
-            <div
-              key={i}
-              className="rounded-3xl border border-slate-200 bg-white p-6 text-center shadow-sm hover:shadow-md transition"
-            >
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-2xl">
-                {step.icon}
-              </div>
+        <h3 className="mt-4 font-bold text-slate-900">{f.title}</h3>
+        <p className="mt-2 text-sm text-slate-600 leading-relaxed">{f.text}</p>
+      </div>
+    ))}
+  </div>
+</section>
 
-              <h3 className="mt-4 font-bold text-slate-900">{step.title}</h3>
 
-              <p className="mt-2 text-sm text-slate-600">{step.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+
 
       {/* investissement immobilier */}
-      <section className="w-full bg-gray-50 py-16">
-        <div className="max-w-6xl mx-auto px-4">
-          {/* Title */}
-          <div className="mb-10 text-center">
-            <h2 className="text-3xl font-bold text-gray-800">
-              Investir à plusieurs dans l’immobilier
-            </h2>
-            <p className="text-gray-600 mt-3">
-              Trouvez un partenaire pour acheter un terrain ou un appartement et
-              investir ensemble.
-            </p>
+     <section className="w-full bg-slate-50 py-16">
+  <div className="mx-auto max-w-6xl px-6">
+    {/* Title */}
+    <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 className="text-2xl md:text-3xl font-black text-slate-900">
+          Investir à plusieurs dans l’immobilier
+        </h2>
+        <p className="mt-2 text-slate-600">
+          Trouvez un partenaire pour acheter un terrain, un appartement, ou lancer un projet Airbnb.
+        </p>
+      </div>
+
+      {/* Quick actions */}
+      <div className="flex gap-2">
+        <button className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition">
+          Voir tout
+        </button>
+        <button className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 transition">
+          Publier un projet
+        </button>
+      </div>
+    </div>
+
+    {/* Optional mini filters (nice + fills space) */}
+    <div className="mt-6 flex flex-wrap gap-2">
+      {["Terrain", "Appartement", "Airbnb", "Investissement", "Location"].map((t) => (
+        <button
+          key={t}
+          className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+        >
+          {t}
+        </button>
+      ))}
+    </div>
+
+    {/* Grid */}
+    <div className="mt-8 grid gap-6 lg:grid-cols-3">
+      {/* ⭐ Featured card (signature) */}
+      <div className="lg:col-span-2 group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition duration-500 ease-out hover:-translate-y-1 hover:shadow-xl">
+        {/* subtle gradient */}
+        <div className="pointer-events-none absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100">
+          <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-indigo-200/40 blur-3xl" />
+          <div className="absolute -left-24 -bottom-24 h-64 w-64 rounded-full bg-emerald-200/40 blur-3xl" />
+        </div>
+
+        <div className="relative">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              À la une
+            </div>
+
+            <div className="inline-flex items-center gap-2">
+              <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">
+                Airbnb
+              </span>
+              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
+                50/50
+              </span>
+            </div>
           </div>
 
-          {/* Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Card */}
-            <div className="bg-white rounded-xl shadow-sm p-6 hover:shadow-md transition">
-              <p className="text-sm text-gray-500 mb-2">📍 Marrakech</p>
+          <h3 className="mt-5 text-xl md:text-2xl font-black text-slate-900">
+            Recherche partenaire — Terrain pour projet Airbnb
+          </h3>
 
-              <h3 className="text-lg font-semibold text-gray-800 mb-2">
-                Recherche partenaire – Terrain
-              </h3>
+          <p className="mt-2 text-slate-600 leading-relaxed">
+            Terrain pour projet touristique. Objectif: achat à deux + aménagement + mise en location.
+          </p>
 
-              <p className="text-gray-600 text-sm mb-4">
-                Terrain pour projet Airbnb. Budget partagé 50/50.
-              </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {["📍 Marrakech", "Budget: Moyen", "ROI ciblé", "Projet sérieux"].map((b) => (
+              <span
+                key={b}
+                className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700"
+              >
+                {b}
+              </span>
+            ))}
+          </div>
 
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-gray-700">
-                  Par: Ahmed
-                </span>
-
-                <button className="text-sm text-white bg-blue-600 px-4 py-2 rounded-lg hover:bg-blue-700">
-                  Discuter
-                </button>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-black">
+                A
+              </div>
+              <div className="leading-tight">
+                <p className="text-sm font-bold text-slate-900">Ahmed</p>
+                <p className="text-xs text-slate-500">Profil: 4.6 ⭐ • Répond vite</p>
               </div>
             </div>
 
-            {/* Duplicate card (exemple) */}
-            <div className="bg-white rounded-xl shadow-sm p-6 hover:shadow-md transition">
-              <p className="text-sm text-gray-500 mb-2">📍 Casablanca</p>
-
-              <h3 className="text-lg font-semibold text-gray-800 mb-2">
-                Appartement pour location
-              </h3>
-
-              <p className="text-gray-600 text-sm mb-4">
-                Appartement à acheter à deux pour location longue durée.
-              </p>
-
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-gray-700">
-                  Par: Youssef
-                </span>
-
-                <button className="text-sm text-white bg-blue-600 px-4 py-2 rounded-lg hover:bg-blue-700">
-                  Discuter
-                </button>
-              </div>
-            </div>
-
-            {/* Card 3 */}
-            <div className="bg-white rounded-xl shadow-sm p-6 hover:shadow-md transition">
-              <p className="text-sm text-gray-500 mb-2">📍 Agadir</p>
-
-              <h3 className="text-lg font-semibold text-gray-800 mb-2">
-                Projet Airbnb – Appartement
-              </h3>
-
-              <p className="text-gray-600 text-sm mb-4">
-                Recherche partenaire sérieux pour projet touristique.
-              </p>
-
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-gray-700">
-                  Par: Sara
-                </span>
-
-                <button className="text-sm text-white bg-blue-600 px-4 py-2 rounded-lg hover:bg-blue-700">
-                  Discuter
-                </button>
-              </div>
+            <div className="flex gap-2">
+              <button className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition">
+                Détails
+              </button>
+              <button className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition">
+                Discuter
+              </button>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+
+      {/* Right column: 2 compact cards */}
+      <div className="grid gap-6">
+        {[
+          {
+            city: "Casablanca",
+            title: "Appartement pour location",
+            desc: "Appartement à acheter à deux pour location longue durée.",
+            author: "Youssef",
+            tag: "Appartement",
+          },
+          {
+            city: "Agadir",
+            title: "Projet Airbnb — Appartement",
+            desc: "Recherche partenaire sérieux pour projet touristique.",
+            author: "Sara",
+            tag: "Airbnb",
+          },
+        ].map((c) => (
+          <div
+            key={c.title}
+            className="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-500 ease-out hover:-translate-y-1 hover:shadow-lg"
+          >
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-semibold text-slate-500">📍 {c.city}</p>
+              <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+                {c.tag}
+              </span>
+            </div>
+
+            <h3 className="mt-3 text-lg font-bold text-slate-900">{c.title}</h3>
+            <p className="mt-2 text-sm text-slate-600 leading-relaxed">{c.desc}</p>
+
+            <div className="mt-5 flex items-center justify-between">
+              <span className="text-sm font-semibold text-slate-700">
+                Par: <span className="font-bold">{c.author}</span>
+              </span>
+
+              <button className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 transition">
+                Discuter
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
 
       {/* ===================== CATEGORIES ===================== */}
       <section className="mx-auto max-w-6xl px-6 py-10">
@@ -1238,7 +1309,7 @@ export default function App() {
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-6 py-10 text-sm text-slate-600 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} Ta3awun — Plateforme de collaboration
+            © {new Date().getFullYear()} Digital Bridge — Plateforme de collaboration
           </p>
           <div className="flex gap-4">
             <a className="hover:text-indigo-700" href="#">
